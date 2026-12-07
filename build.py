@@ -21,6 +21,7 @@ dist/ is committed so the host needs no build step of its own. It is generated
 output: never hand-edit anything in it, the next build overwrites it.
 """
 
+import hashlib
 import os
 import re
 import shutil
@@ -34,7 +35,7 @@ STATIC_DIRS = ["css", "js", "assets"]
 
 SANITY_SNIPPET = """  <!-- Sanity CMS integration. Set window.SANITY_PROJECT_ID to enable. -->
   <script>window.SANITY_PROJECT_ID = "REPLACE_WITH_PROJECT_ID";</script>
-  <script src="/js/sanity.js"></script>"""
+  <script src="/js/sanity.js?v={{V_SANITY}}"></script>"""
 
 PAGES = [
     {
@@ -120,6 +121,17 @@ def read(*parts):
         return fh.read()
 
 
+def asset_version(*parts):
+    """Short content hash, appended to asset URLs as ?v=.
+
+    Without it a CSS or JS change can sit behind a stale cached copy at the
+    CDN and in visitors' browsers long after the deploy. The URL changes only
+    when the file does, so caching stays aggressive and correctness is free.
+    """
+    with open(os.path.join(*parts), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:10]
+
+
 def mark_current(html, path):
     """Add aria-current="page" to nav links pointing at the current page."""
     if path == "/":
@@ -128,6 +140,12 @@ def mark_current(html, path):
 
 
 def build():
+    versions = {
+        "{{V_CSS}}": asset_version(SRC, "css", "styles.css"),
+        "{{V_APP}}": asset_version(SRC, "js", "app.js"),
+        "{{V_SANITY}}": asset_version(SRC, "js", "sanity.js"),
+    }
+
     layout = read(SRC, "layout.html")
     header = read(SRC, "partials", "header.html").rstrip("\n")
     footer = read(SRC, "partials", "footer.html").rstrip("\n")
@@ -154,6 +172,9 @@ def build():
         html = html.replace("{{DESCRIPTION}}", page["description"])
         html = html.replace("{{PATH}}", page["path"])
         html = html.replace("{{SANITY}}", SANITY_SNIPPET if page.get("sanity") else "")
+
+        for token, digest in versions.items():
+            html = html.replace(token, digest)
 
         leftover = re.findall(r"\{\{[A-Z_]+\}\}", html)
         if leftover:

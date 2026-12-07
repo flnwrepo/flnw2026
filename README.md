@@ -82,6 +82,20 @@ Cloudflare Pages, connected to this repo:
 
 No build runs on the host. Every push to `main` publishes `dist/` as it stands.
 
+### Asset cache busting
+
+`build.py` appends a short content hash to the stylesheet and script URLs:
+
+```html
+<link rel="stylesheet" href="/css/styles.css?v=445e9488d9" />
+<script src="/js/app.js?v=1e7ade35db"></script>
+```
+
+The hash is derived from the file's bytes, so it changes only when the file
+does. Without it a CSS or JS change sits behind a stale cached copy at the CDN
+and in returning visitors' browsers, and the deploy looks like it did nothing.
+Nothing to maintain by hand; the next `python3 build.py` picks it up.
+
 ## URL structure
 
 | Page | URL |
