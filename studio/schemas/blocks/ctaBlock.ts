@@ -37,7 +37,7 @@ export default defineType({
       name: 'email',
       title: 'Contact Email',
       type: 'string',
-      initialValue: 'info@flnw.com',
+      initialValue: 'info@frontlinecio.com',
     }),
     defineField({
       name: 'phone',

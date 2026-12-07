@@ -243,7 +243,7 @@ In [manage.sanity.io](https://manage.sanity.io), under the project's API
 settings, add CORS origins:
 
 - `http://localhost:4321` (local development)
-- `https://flnw.com` (production)
+- `https://frontlinecio.com` (production)
 
 Allow credentials.
 

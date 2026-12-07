@@ -41,7 +41,7 @@ subdomain you choose). You can then edit content from any browser.
 
 In the Sanity project dashboard (manage.sanity.io), add CORS origins:
 - `http://localhost:4321` (local development)
-- `https://flnw.com` (production)
+- `https://frontlinecio.com` (production)
 
 Allow credentials.
 
