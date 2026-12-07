@@ -1255,6 +1255,12 @@ em { font-style: italic; }
   width: auto;
   max-width: none;
 }
+/* Huntress ships its primary mark with clear space baked into the artboard:
+   the drawing fills only 74% of the file's height, against 99% for PreVeil.
+   Matching the CSS height would therefore render Huntress a quarter smaller
+   than it looks. These heights make the two visible marks the same size, and
+   the built-in margin doubles as the clear space the brand guide asks for. */
+.partner-logos .logo-huntress { height: 40px; }
 
 .partner-badge {
   margin-top: 32px;
@@ -1266,6 +1272,7 @@ em { font-style: italic; }
   width: auto;
   max-width: 100%;
 }
+.partner-badge .logo-huntress { height: 40px; }
 .partner-badge.on-dark { margin-top: 36px; }
 
 .partner-caption {
@@ -1295,7 +1302,9 @@ em { font-style: italic; }
 @media (max-width: 620px) {
   .partner-logos { gap: 20px 26px; }
   .partner-logos img { height: 24px; }
+  .partner-logos .logo-huntress { height: 32px; }
   .partner-badge img { height: 26px; }
+  .partner-badge .logo-huntress { height: 35px; }
 }
 
 /* Footer contact column: city label above its number */
