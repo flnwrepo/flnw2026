@@ -31,7 +31,7 @@ SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
 
 # Copied verbatim from src/ into dist/
-STATIC_DIRS = ["css", "js", "assets"]
+STATIC_DIRS = ["css", "js", "assets", "downloads"]
 
 SANITY_SNIPPET = """  <!-- Sanity CMS integration. Set window.SANITY_PROJECT_ID to enable. -->
   <script>window.SANITY_PROJECT_ID = "REPLACE_WITH_PROJECT_ID";</script>
@@ -42,9 +42,10 @@ PAGES = [
         "src": "index.html",
         "out": "index.html",
         "path": "/",
-        "title": "Frontline — Technology Leadership. Cybersecurity. Governance.",
+        "title": "Frontline | Technology Leadership. Cybersecurity. Governance.",
         "description": (
-            "Frontline helps small businesses and nonprofits plan, secure, govern, and improve "
+            "Since 2002, Frontline has helped small businesses and nonprofits plan, secure, govern, "
+            "and improve "
             "their technology environments, combining technology leadership, cybersecurity, GRC, "
             "engineering, and managed services so strategy moves into execution."
         ),
@@ -54,7 +55,7 @@ PAGES = [
         "src": "fractional-cio.html",
         "out": "fractional-cio/index.html",
         "path": "/fractional-cio/",
-        "title": "Fractional CIO — Frontline",
+        "title": "Fractional CIO | Frontline",
         "description": (
             "Experienced technology leadership for organizations that need direction, structure, "
             "accountability, and long-term planning without adding a full-time CIO, backed by the "
@@ -65,10 +66,11 @@ PAGES = [
         "src": "governance-risk-compliance.html",
         "out": "governance-risk-compliance/index.html",
         "path": "/governance-risk-compliance/",
-        "title": "Governance, Risk & Compliance — Frontline",
+        "title": "Governance, Risk & Compliance | Frontline",
         "description": (
             "Practical GRC programs built around ongoing risk management, documentation, policies, "
-            "evidence, remediation, and audit readiness. CMMC Level 2, NIST, HIPAA, and CIS "
+            "evidence, remediation, and audit readiness. CMMC Level 2, DFARS 7012, NIST, HIPAA, "
+            "and CIS "
             "readiness and alignment for small and midsized organizations."
         ),
     },
@@ -76,7 +78,7 @@ PAGES = [
         "src": "cybersecurity.html",
         "out": "cybersecurity/index.html",
         "path": "/cybersecurity/",
-        "title": "Cybersecurity — Frontline",
+        "title": "Cybersecurity | Frontline",
         "description": (
             "Protect identities, endpoints, cloud applications, users, and business data through "
             "modern cybersecurity controls, 24/7 monitoring, awareness training, and hands-on "
@@ -87,7 +89,7 @@ PAGES = [
         "src": "managed-technology-services.html",
         "out": "managed-technology-services/index.html",
         "path": "/managed-technology-services/",
-        "title": "Managed Technology Services — Frontline",
+        "title": "Managed Technology Services | Frontline",
         "description": (
             "Engineering, support, infrastructure, cloud, cybersecurity, documentation, and ongoing "
             "technology management. Advisory-only, co-managed, fully managed, or defined projects."
@@ -97,7 +99,7 @@ PAGES = [
         "src": "private-ai-ai-governance.html",
         "out": "private-ai-ai-governance/index.html",
         "path": "/private-ai-ai-governance/",
-        "title": "Private AI & AI Governance — Frontline",
+        "title": "Private AI & AI Governance | Frontline",
         "description": (
             "Secure AI access, practical AI governance, private organizational knowledge, and "
             "private AI architecture designed around business requirements and data sensitivity."
@@ -107,7 +109,7 @@ PAGES = [
         "src": "contact.html",
         "out": "contact/index.html",
         "path": "/contact/",
-        "title": "Contact — Frontline",
+        "title": "Contact | Frontline",
         "description": (
             "Start a conversation with Frontline about technology leadership, cybersecurity, "
             "governance, or managed technology services for your business or nonprofit."

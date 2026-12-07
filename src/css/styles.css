@@ -1226,6 +1226,78 @@ em { font-style: italic; }
 .block-dark .ai-layers .layer-features li::before { background: var(--blue-on-navy); }
 .ai-highlight-cta { margin-top: 36px; }
 
+/* ============================================================
+   PARTNER LOGOS, STEP NOTES, WHITE PAPER LINK
+   ============================================================ */
+
+/* Partner marks are shown unaltered: no recolor, crop or skew. Sizing is by
+   height with width:auto so each keeps its own aspect ratio, and the light
+   or dark file is chosen per section background in the markup. */
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px 52px;
+  margin-top: 26px;
+  padding: 24px 0 6px;
+}
+.partner-logos li {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.partner-logos img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: none;
+}
+
+.partner-badge {
+  margin-top: 32px;
+  padding: 4px 0;
+}
+.partner-badge img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+}
+.partner-badge.on-dark { margin-top: 36px; }
+
+.partner-caption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--slate);
+  max-width: 460px;
+}
+.block-dark .partner-caption { color: #93A2BF; }
+
+/* One-line description under a process-flow step heading. */
+.step-note {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.block-dark .step-note { color: #B7C2D8; }
+
+/* White paper link under an ai-layers block. */
+.layer-link { margin-top: 16px; }
+.layer-link .link-arrow { font-size: 14.5px; }
+.block-dark .layer-link .link-arrow { color: var(--blue-on-navy); }
+
+@media (max-width: 620px) {
+  .partner-logos { gap: 20px 26px; }
+  .partner-logos img { height: 24px; }
+  .partner-badge img { height: 26px; }
+}
+
 /* Footer contact column: city label above its number */
 .footer-city {
   display: block;
@@ -1266,7 +1338,7 @@ em { font-style: italic; }
    ============================================================ */
 .block-why { background: var(--off-white); }
 .why-list { border-top: 1px solid var(--line); max-width: 900px; }
-.why-list li {
+.why-list > li {
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: 24px;
@@ -1275,8 +1347,8 @@ em { font-style: italic; }
   align-items: start;
   transition: padding-left var(--dur) var(--ease);
 }
-.why-list li:hover { padding-left: 12px; }
-.why-list li .list-mark { height: 16px; width: 14px; margin-top: 8px; }
+.why-list > li:hover { padding-left: 12px; }
+.why-list > li .list-mark { height: 16px; width: 14px; margin-top: 8px; }
 .why-list h3 {
   font-size: clamp(19px, 1.8vw, 24px);
   font-weight: 700;
