@@ -653,16 +653,6 @@ em { font-style: italic; }
 }
 .cta-lede { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; color: #B7C2D8; max-width: 560px; margin-bottom: 40px; }
 .cta-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-.cta-phone {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--blue-on-navy);
-  transition: color var(--dur) var(--ease);
-}
-.cta-phone:hover { color: var(--white); }
-
 /* ============================================================
    FOOTER
    ============================================================ */

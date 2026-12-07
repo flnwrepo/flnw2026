@@ -162,7 +162,7 @@
           var p = document.createElement("p");
           p.textContent =
             "Thanks" + (name ? ", " + name : "") + ". We have your note and will be in touch at " +
-            email + ". If it is urgent, call 805.880.2251.";
+            email + ". If it is urgent, the contact details are listed on this page.";
           sent.appendChild(h);
           sent.appendChild(p);
           contactForm.parentNode.replaceChild(sent, contactForm);
@@ -175,7 +175,7 @@
           var reason = (err && err.message) ? String(err.message).replace(/\.?$/, ".") :
                        "Something went wrong sending that.";
           setStatus(
-            reason + " Please email info@frontlinecio.com or call 805.880.2251.",
+            reason + " Please email info@frontlinecio.com, or use the contact details on this page.",
             "error"
           );
         });
