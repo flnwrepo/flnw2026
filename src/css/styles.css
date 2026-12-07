@@ -1226,6 +1226,18 @@ em { font-style: italic; }
 .block-dark .ai-layers .layer-features li::before { background: var(--blue-on-navy); }
 .ai-highlight-cta { margin-top: 36px; }
 
+/* Footer contact column: city label above its number */
+.footer-city {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8E9CB8;
+  margin-bottom: 2px;
+}
+.footer-col ul li + li .footer-city { margin-top: 2px; }
+
 /* ============================================================
    INDUSTRIES & EXPERIENCE — two-column split
    ============================================================ */
