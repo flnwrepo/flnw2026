@@ -258,7 +258,7 @@ em { font-style: italic; }
 .brand { display: inline-flex; align-items: center; }
 .brand-logo { height: 68px; width: auto; }
 
-.primary-nav ul { display: flex; align-items: center; gap: 32px; }
+.primary-nav ul { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 32px); }
 .primary-nav a {
   font-size: 15px;
   font-weight: 500;
@@ -267,6 +267,10 @@ em { font-style: italic; }
   padding: 6px 0;
   transition: color var(--dur) var(--ease);
 }
+/* Just above the 920px breakpoint the header runs out of room and a
+   multi-word top-level item such as "Who We Serve" breaks across three
+   lines. Scoped to top level so dropdown items keep their description line. */
+.primary-nav > ul > li > a { white-space: nowrap; }
 .primary-nav a::after {
   content: "";
   position: absolute;
@@ -342,9 +346,20 @@ em { font-style: italic; }
   padding-bottom: clamp(48px, 7vw, 96px);
 }
 
-.hero-left { display: flex; flex-direction: column; justify-content: center; }
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* The headline is sized against this column, not the viewport, because the
+     hero grid narrows the column sharply just above the 920px breakpoint. */
+  container-type: inline-size;
+}
 .hero-headline {
-  font-size: clamp(44px, 7.5vw, 92px);
+  /* 69px is the largest size at which "Technology Leadership." still fits the
+     hero column on one line, and 9cqw keeps that fit at every width where the
+     column is narrower than 767px, so the headline always reads as the three
+     statements it is rather than breaking mid-phrase. */
+  font-size: clamp(44px, 9cqw, 69px);
   /* 0.92 put the lines on top of each other: at 92px the descenders of
      "Technology" and "Cybersecurity" ran into the caps below them, with no
      clear pixel row anywhere in the headline. 1.06 is the tightest value that
@@ -912,7 +927,7 @@ em { font-style: italic; }
   .meta-spacer { display: none; }
   /* Tighter tracking and a smaller size at phone widths leave the lines
      closer together than the desktop ratio, so give them a little more. */
-  .hero-headline { font-size: clamp(36px, 11vw, 52px); line-height: 1.12; }
+  .hero-headline { font-size: clamp(24px, 9cqw, 52px); line-height: 1.12; }
 
   .practice { grid-template-columns: 20px 1fr; gap: 16px; }
   .practice-featured { grid-template-columns: 20px 1fr; padding: 32px 20px; margin: 0 -20px; }
@@ -1313,6 +1328,13 @@ em { font-style: italic; }
   align-items: center;
   gap: 20px 36px;
   margin-top: clamp(32px, 4vw, 48px);
+}
+.offer-caveat {
+  margin-top: clamp(26px, 3vw, 36px);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--slate);
+  max-width: 62ch;
 }
 .offer-note {
   font-size: 15.5px;
