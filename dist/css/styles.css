@@ -345,7 +345,11 @@ em { font-style: italic; }
 .hero-left { display: flex; flex-direction: column; justify-content: center; }
 .hero-headline {
   font-size: clamp(44px, 7.5vw, 92px);
-  line-height: 0.92;
+  /* 0.92 put the lines on top of each other: at 92px the descenders of
+     "Technology" and "Cybersecurity" ran into the caps below them, with no
+     clear pixel row anywhere in the headline. 1.06 is the tightest value that
+     keeps every line separate while still reading as display leading. */
+  line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.05em;
   color: var(--navy);
@@ -906,7 +910,9 @@ em { font-style: italic; }
   body { font-size: 17px; }
   .hero-meta-strip .container { flex-wrap: wrap; }
   .meta-spacer { display: none; }
-  .hero-headline { font-size: clamp(36px, 11vw, 52px); }
+  /* Tighter tracking and a smaller size at phone widths leave the lines
+     closer together than the desktop ratio, so give them a little more. */
+  .hero-headline { font-size: clamp(36px, 11vw, 52px); line-height: 1.12; }
 
   .practice { grid-template-columns: 20px 1fr; gap: 16px; }
   .practice-featured { grid-template-columns: 20px 1fr; padding: 32px 20px; margin: 0 -20px; }
