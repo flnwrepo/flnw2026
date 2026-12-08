@@ -44,10 +44,9 @@ PAGES = [
         "path": "/",
         "title": "Frontline | Technology Leadership. Cybersecurity. Governance.",
         "description": (
-            "Since 2002, Frontline has helped small businesses and nonprofits plan, secure, govern, "
-            "and improve "
-            "their technology environments, combining technology leadership, cybersecurity, GRC, "
-            "engineering, and managed services so strategy moves into execution."
+            "Since 2002, Frontline has helped small businesses, nonprofits and defense suppliers "
+            "with compliance, cybersecurity and AI governance, backed by the engineering and "
+            "managed services to carry the work through."
         ),
         "sanity": True,
     },

@@ -1217,6 +1217,177 @@ em { font-style: italic; }
 .ai-highlight-cta { margin-top: 36px; }
 
 /* ============================================================
+   ROUND 2: HERO EYEBROW, ENTRY OFFERS, OPERATING MODEL ROW
+   ============================================================ */
+
+/* An element carries one id, and this section answers to two:
+   #industries from the nav, #fit from the contact page. */
+.anchor-alias { display: block; height: 0; }
+
+/* The sticky header would otherwise cover the top of a linked section. */
+.block[id],
+.model-line[id],
+.anchor-alias { scroll-margin-top: 92px; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--slate);
+  max-width: 46ch;
+  margin-bottom: 22px;
+}
+
+/* ---- Where to start -------------------------------------- */
+.block-start { background: var(--off-white); }
+
+.offer-list {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.offer {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(28px, 3.4vw, 42px) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.offer-n {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue);
+  padding-top: 6px;
+  letter-spacing: 0.02em;
+}
+.offer-body h3 {
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.offer-for {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--blue);
+  margin-bottom: 20px;
+  max-width: 62ch;
+}
+
+/* Label and value read as one row on wide screens, stacked on narrow. */
+.offer-detail {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 10px 24px;
+  max-width: 740px;
+}
+.offer-detail dt {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding-top: 3px;
+}
+.offer-detail dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.offer-link { margin-top: 18px; }
+.offer-link .link-arrow { font-size: 14.5px; }
+
+.offer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 36px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.offer-note {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 50ch;
+}
+
+/* ---- "Where to start" callout on a service page ---------- */
+.start-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: clamp(36px, 4.5vw, 60px) 0 0;
+  padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 28px);
+  background: var(--off-white);
+  border-left: 2px solid var(--blue-light);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.start-callout-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.start-callout .link-arrow { font-size: 14.5px; }
+.start-callout-sep { color: var(--line-strong, #C9CFDA); }
+
+/* ---- Operating model, folded into the services section ---- */
+.model-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 28px;
+  margin: clamp(28px, 3.2vw, 40px) 0 clamp(26px, 3vw, 38px);
+}
+.model-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+}
+.model-stages li {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+/* Arrows are drawn, not typed, so the stage names stay clean as text. */
+.model-stages li + li::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--blue-light);
+  transform: translateY(-4px);
+}
+.model-line-note {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #93A2BF;
+}
+
+@media (max-width: 760px) {
+  .offer { grid-template-columns: 1fr; gap: 10px; }
+  .offer-n { padding-top: 0; }
+  .offer-detail { grid-template-columns: 1fr; gap: 4px; }
+  .offer-detail dd { margin-bottom: 14px; }
+  .offer-detail dd:last-child { margin-bottom: 0; }
+}
+
+/* ============================================================
    PARTNER LOGOS, STEP NOTES, WHITE PAPER LINK
    ============================================================ */
 
@@ -1487,6 +1658,10 @@ em { font-style: italic; }
 .block-dark .cap-grid { border-top-color: rgba(255,255,255,0.12); }
 .block-dark .cap-grid li { border-bottom-color: rgba(255,255,255,0.12); color: #B7C2D8; }
 .cap-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+/* Lists whose own wording needs the full column. Measured, not guessed: a
+   half column gives about 257px of text and these items need up to 325px,
+   which no gap or type-size tweak recovers. */
+.cap-grid.one-col { grid-template-columns: 1fr; }
 
 /* Section with side heading */
 .side-head {
